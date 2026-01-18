@@ -1,0 +1,80 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "../components/Hero.astro";
+import CardProdi from "../components/CardProdi.astro";
+
+import Hero from "../components/Hero.astro";
+
+import { getCollection } from 'astro:content';
+
+const berita = (await getCollection('berita'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+
+
+<MainLayout title="Areta Informatics College">
+<Hero berita={berita} />
+
+<section class="bg-gray-50 py-16">
+<div class="max-w-7xl mx-auto px-6">
+<h2 class="text-3xl font-bold text-center mb-12">Kenapa Memilih Areta College?</h2>
+
+
+<div class="grid md:grid-cols-3 gap-8">
+<div class="text-center p-6 bg-white rounded-xl shadow-sm">
+<h3 class="font-semibold text-lg mb-2">90% Praktik & 10% Teori</h3>
+<p class="text-sm text-gray-600">Pembelajaran berbasis project dan studi kasus industri.</p>
+</div>
+<div class="text-center p-6 bg-white rounded-xl shadow-sm">
+<h3 class="font-semibold text-lg mb-2">Dosen Praktisi</h3>
+<p class="text-sm text-gray-600">Pengajar berasal dari industri IT dan bisnis digital.</p>
+</div>
+<div class="text-center p-6 bg-white rounded-xl shadow-sm">
+<h3 class="font-semibold text-lg mb-2">Siap Kerja & Bisnis</h3>
+<p class="text-sm text-gray-600">Lulusan siap masuk industri dan membangun startup.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="max-w-7xl mx-auto px-6 py-16">
+<h2 class="text-3xl font-bold mb-8">Program Studi Unggulan</h2>
+
+
+<div class="grid md:grid-cols-3 gap-6">
+<CardProdi
+title="Teknik Informatika"
+fakultas="Ilmu Komputer"
+deskripsi="Fokus pada software engineering, AI, dan web development."
+link="/prodi/teknik-informatika"
+/>
+
+
+<CardProdi
+title="Sistem Informasi"
+fakultas="Ilmu Komputer"
+deskripsi="Mengintegrasikan IT dan proses bisnis digital."
+link="/prodi/sistem-informasi"
+/>
+
+
+<CardProdi
+title="Bisnis Digital"
+fakultas="Ekonomi & Bisnis"
+deskripsi="Mencetak technopreneur dan digital marketer profesional."
+link="/prodi/bisnis-digital"
+/>
+</div>
+</section>
+
+<section class="bg-blue-700 text-white py-16">
+<div class="max-w-7xl mx-auto px-6 text-center">
+<h2 class="text-3xl font-bold mb-4">Siap Menjadi Bagian dari Kampus IT Masa Depan?</h2>
+<p class="mb-8 opacity-90">Daftar sekarang dan mulai perjalanan karier digital Anda bersama kami.</p>
+<a href="/pmb" class="bg-white text-blue-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100">
+Daftar PMB Sekarang
+</a>
+</div>
+</section>
+</MainLayout>

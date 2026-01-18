@@ -1,0 +1,13 @@
+---
+const { title, fakultas, deskripsi, link } = Astro.props;
+---
+
+
+<div class="border rounded-xl p-6 shadow-sm hover:shadow-md transition">
+<h3 class="text-lg font-semibold mb-1">{title}</h3>
+<p class="text-sm text-gray-500 mb-3">Fakultas {fakultas}</p>
+<p class="text-sm mb-4">{deskripsi}</p>
+<a href={link} class="text-blue-600 text-sm font-medium hover:underline">
+Lihat Detail →
+</a>
+</div>

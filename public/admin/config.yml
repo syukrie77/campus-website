@@ -1,0 +1,12 @@
+backend:
+  name: git-gateway
+  branch: main
+
+collections:
+  - name: "berita"
+    label: "Berita Kampus"
+    folder: "src/content/berita"
+    create: true
+    fields:
+      - { label: "Judul", name: "title", widget: "string" }
+      - { label: "Isi", name: "body", widget: "markdown" }
