@@ -6,21 +6,48 @@ const prodi = await getCollection("prodi");
 ---
 
 <MainLayout title="Program Studi | Areta College">
-  <section class="max-w-6xl mx-auto px-4 py-10">
-    <h1 class="text-3xl font-bold mb-8">Program Studi</h1>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    
+    <!-- Judul -->
+    <header class="mb-8 sm:mb-12">
+      <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">
+        Program Studi
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-gray-600">
+        Pilihan program studi unggulan berbasis praktik dan industri.
+      </p>
+    </header>
 
-    <div class="grid md:grid-cols-3 gap-6">
+    <!-- Grid Prodi -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
       {prodi.map((p) => (
-        <div class="border p-5 rounded">
-          <h2 class="text-xl font-bold">{p.data.nama}</h2>
-          <p class="text-sm text-gray-500">{p.data.jenjang}</p>
-          <p class="mt-2">{p.data.deskripsi}</p>
+        <article
+          class="border rounded-xl p-5 sm:p-6 bg-white
+                 hover:shadow-md transition flex flex-col"
+        >
+          <div class="flex-1">
+            <h2 class="text-lg sm:text-xl font-bold text-gray-900">
+              {p.data.nama}
+            </h2>
 
-          <a href={`/prodi/${p.slug}`} class="text-blue-600 mt-3 inline-block">
-            Detail →
+            <p class="text-xs sm:text-sm text-gray-500 mt-1">
+              {p.data.jenjang}
+            </p>
+
+            <p class="mt-3 text-sm text-gray-700 leading-relaxed">
+              {p.data.deskripsi}
+            </p>
+          </div>
+
+          <a
+            href={`/prodi/${p.slug}`}
+            class="mt-4 inline-block text-sm font-semibold text-blue-600 hover:underline"
+          >
+            Lihat Detail →
           </a>
-        </div>
+        </article>
       ))}
     </div>
+
   </section>
 </MainLayout>

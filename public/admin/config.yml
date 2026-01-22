@@ -1,12 +1,22 @@
 backend:
   name: git-gateway
   branch: main
+  site_url: https://website-aic.netlify.app
+  admin_path: admin
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
 
 collections:
   - name: "berita"
-    label: "Berita Kampus"
+    label: "Berita"
     folder: "src/content/berita"
     create: true
+    slug: "{{slug}}"
     fields:
       - { label: "Judul", name: "title", widget: "string" }
+      - { label: "Tanggal", name: "date", widget: "datetime" }
+      - { label: "Ringkasan", name: "excerpt", widget: "text" }
+      - { label: "Cover", name: "cover", widget: "image", required: false }
+      - { label: "Publish", name: "published", widget: "boolean", default: true }
       - { label: "Isi", name: "body", widget: "markdown" }
